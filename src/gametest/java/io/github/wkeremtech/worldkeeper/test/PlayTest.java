@@ -20,11 +20,11 @@ public final class PlayTest implements FabricClientGameTest {
             mc.options.simulationDistance().set(5);
         });
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
-            world.getClientWorld().waitForChunksRender();
             context.runOnClient(mc -> {
                 mc.options.menuBackgroundBlurriness().set(5);
                 mc.options.framerateLimit().set(60);
             });
+            world.getClientWorld().waitForChunksRender();
             world.getServer().runCommand("setblock ~ ~3 ~ diamond_block");
         }
         context.waitFor(mc -> !Worldkeeper.busy() && !Worldkeeper.backups().list().isEmpty(), 1200);
