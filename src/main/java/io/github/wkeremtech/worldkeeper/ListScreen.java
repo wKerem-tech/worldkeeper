@@ -83,6 +83,10 @@ public abstract class ListScreen extends Screen {
         setFocused(box);
     }
 
+    protected final String query() {
+        return query.trim();
+    }
+
     protected final void refresh() {
         if (list != null) list.fill(rows(query.trim().toLowerCase(Locale.ROOT)));
     }
@@ -104,6 +108,14 @@ public abstract class ListScreen extends Screen {
                 y += 12;
             }
         }
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        boolean used = super.mouseReleased(event);
+        // Clicking a row moves the focus there; give it back so the next letters land in the search field.
+        if (box != null && getFocused() == list) setFocused(box);
+        return used;
     }
 
     @Override

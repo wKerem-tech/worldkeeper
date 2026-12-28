@@ -4,6 +4,8 @@
 
 Makes a backup of your singleplayer world every time you leave it, and can bring one back as a new world.
 
+![Screenshot](docs/screenshot.png)
+
 ## What it does
 
 - Works by itself: leave a world and a zip is written in the background while you do something else.
