@@ -168,6 +168,13 @@ public abstract class ListScreen extends Screen {
             g.drawString(font, row.title, textX, y + 2, 0xFFFFFFFF);
             g.drawString(font, row.detail, textX, y + 13, 0xFFA8A8A8);
             g.disableScissor();
+            int room = right - textX;
+            if (hovered && !(row.delete != null && overDelete(mouseX)) && (font.width(row.title) > room || font.width(row.detail) > room)) {
+                // Whatever did not fit can be read by pointing at it.
+                var full = new ArrayList<>(font.split(row.title, 260));
+                full.addAll(font.split(row.detail, 260));
+                g.setTooltipForNextFrame(font, full, mouseX, mouseY);
+            }
             if (row.delete != null) {
                 boolean over = hovered && overDelete(mouseX);
                 g.drawString(font, cross(), getContentRight() - 11, y + 8, over ? 0xFFFF6060 : 0xFF909090);

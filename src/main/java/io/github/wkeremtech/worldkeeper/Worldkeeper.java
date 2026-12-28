@@ -43,7 +43,8 @@ public final class Worldkeeper implements ClientModInitializer {
     });
     /** The world folder being backed up right now, or null. */
     private static volatile String busy;
-    private static volatile boolean cancel;
+    /** The world folder that is being played right now, or null. */
+    private static volatile String playing;
 
     @Override
     public void onInitializeClient() {
@@ -52,11 +53,10 @@ public final class Worldkeeper implements ClientModInitializer {
         Store.save(file, settings);
         backups = new Backups(FabricLoader.getInstance().getGameDir().resolve("backups").resolve(ID));
 
-        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
-            // A world that is being played changes while it is read; the next backup will be a good one.
-            if (folder(server).getFileName().toString().equals(busy)) cancel = true;
-        });
+        // A world that is being played changes while it is read, so its backup stops; the next one will be good.
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> playing = folder(server).getFileName().toString());
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            playing = null;
             if (settings.enabled && !server.isDedicatedServer()) {
                 Path world = folder(server);
                 String name = server.getWorldData().getLevelName();
@@ -96,11 +96,10 @@ public final class Worldkeeper implements ClientModInitializer {
     private static void backUp(Path world, String name) {
         String folder = world.getFileName().toString();
         try {
-            if (!Files.isDirectory(world)) return;
+            if (!Files.isDirectory(world) || folder.equals(playing)) return;
             LocalDateTime now = LocalDateTime.now();
             List<Backups.Backup> old = backups.list(folder);
             if (!old.isEmpty() && Duration.between(old.getFirst().when(), now).toMinutes() < settings.minutesBetween) return;
-            cancel = false;
             busy = folder;
             Files.createDirectories(backups.root());
             long free = Files.getFileStore(backups.root()).getUsableSpace();
@@ -108,7 +107,7 @@ public final class Worldkeeper implements ClientModInitializer {
                 toast("worldkeeper.failed", Component.translatable("worldkeeper.space"));
                 return;
             }
-            Path file = backups.create(world, name, now, () -> cancel);
+            Path file = backups.create(world, name, now, () -> folder.equals(playing));
             backups.prune(folder, settings.keep);
             toast("worldkeeper.done", Component.literal(name + " (" + megabytes(Files.size(file)) + ")"));
         } catch (Backups.Cancelled e) {
