@@ -1,0 +1,16 @@
+{
+  "worldkeeper.title": "World backups",
+  "worldkeeper.search": "Search worlds...",
+  "worldkeeper.empty": "No backups yet. One is made every time you leave a world.",
+  "worldkeeper.button": "Backups",
+  "worldkeeper.folder": "Open folder",
+  "worldkeeper.done": "World backed up",
+  "worldkeeper.failed": "Backup failed",
+  "worldkeeper.space": "Not enough disk space",
+  "worldkeeper.restore": "Restore this backup?",
+  "worldkeeper.restore.text": "It comes back as a new world called \"%s\". Your current world stays as it is.",
+  "worldkeeper.restored": "Backup restored",
+  "worldkeeper.restorefailed": "Could not restore the backup",
+  "worldkeeper.delete": "Delete this backup forever?",
+  "worldkeeper.working": "Backing up..."
+}

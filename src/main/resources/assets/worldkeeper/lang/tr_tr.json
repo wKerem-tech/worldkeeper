@@ -1,0 +1,16 @@
+{
+  "worldkeeper.title": "Dünya yedekleri",
+  "worldkeeper.search": "Dünya ara...",
+  "worldkeeper.empty": "Henüz yedek yok. Bir dünyadan her çıktığında yedek alınır.",
+  "worldkeeper.button": "Yedekler",
+  "worldkeeper.folder": "Klasörü aç",
+  "worldkeeper.done": "Dünya yedeklendi",
+  "worldkeeper.failed": "Yedek alınamadı",
+  "worldkeeper.space": "Diskte yeterli yer yok",
+  "worldkeeper.restore": "Bu yedek geri yüklensin mi?",
+  "worldkeeper.restore.text": "\"%s\" adında yeni bir dünya olarak gelir. Şu anki dünyana dokunulmaz.",
+  "worldkeeper.restored": "Yedek geri yüklendi",
+  "worldkeeper.restorefailed": "Yedek geri yüklenemedi",
+  "worldkeeper.delete": "Bu yedek kalıcı olarak silinsin mi?",
+  "worldkeeper.working": "Yedek alınıyor..."
+}

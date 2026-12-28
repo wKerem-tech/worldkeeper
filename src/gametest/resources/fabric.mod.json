@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "worldkeeper-test",
+  "version": "1.0.0",
+  "name": "Worldkeeper play test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "io.github.wkeremtech.worldkeeper.test.PlayTest"
+    ]
+  },
+  "depends": {
+    "worldkeeper": "*"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "worldkeeper",
+  "version": "${version}",
+  "name": "Worldkeeper",
+  "description": "Makes a backup of your singleplayer world every time you leave it, and can bring one back as a new world.",
+  "authors": [
+    "wKerem-tech"
+  ],
+  "contact": {
+    "homepage": "https://github.com/wKerem-tech/worldkeeper",
+    "sources": "https://github.com/wKerem-tech/worldkeeper",
+    "issues": "https://github.com/wKerem-tech/worldkeeper/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/worldkeeper/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.wkeremtech.worldkeeper.Worldkeeper"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
