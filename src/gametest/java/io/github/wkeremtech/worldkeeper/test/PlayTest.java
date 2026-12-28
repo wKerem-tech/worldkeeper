@@ -12,12 +12,19 @@ import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 public final class PlayTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
+        // The test machine has no graphics card: draw little until the world is there, or nothing is left to make it.
         context.runOnClient(mc -> {
+            mc.options.menuBackgroundBlurriness().set(0);
+            mc.options.framerateLimit().set(10);
             mc.options.renderDistance().set(5);
             mc.options.simulationDistance().set(5);
         });
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             world.getClientWorld().waitForChunksRender();
+            context.runOnClient(mc -> {
+                mc.options.menuBackgroundBlurriness().set(5);
+                mc.options.framerateLimit().set(60);
+            });
             world.getServer().runCommand("setblock ~ ~3 ~ diamond_block");
         }
         context.waitFor(mc -> !Worldkeeper.busy() && !Worldkeeper.backups().list().isEmpty(), 1200);

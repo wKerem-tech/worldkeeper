@@ -25,9 +25,8 @@ jobs:
       - name: Play test in the real game
         env:
           ALSOFT_DRIVERS: "null"
-          # Leave processor time for the world generator next to the software renderer
+          # The software renderer would otherwise take every core
           LP_NUM_THREADS: 2
-          JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=8
         # The runner sometimes stalls before the world is open. Only that is tried again, never a failed check.
         run: |
           for try in 1 2 3; do
