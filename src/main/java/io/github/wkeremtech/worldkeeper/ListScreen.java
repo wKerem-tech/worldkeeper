@@ -37,6 +37,11 @@ public abstract class ListScreen extends Screen {
     /** Shown when there is nothing to list. */
     protected abstract Component emptyText();
 
+    /** The sign at the end of a row that has a second action. */
+    protected String cross() {
+        return "✕";
+    }
+
     protected List<Button> footer() {
         return List.of();
     }
@@ -153,7 +158,7 @@ public abstract class ListScreen extends Screen {
             g.disableScissor();
             if (row.delete != null) {
                 boolean over = hovered && overDelete(mouseX);
-                g.drawString(font, "✕", getContentRight() - 11, y + 8, over ? 0xFFFF6060 : 0xFF909090);
+                g.drawString(font, cross(), getContentRight() - 11, y + 8, over ? 0xFFFF6060 : 0xFF909090);
             }
         }
 

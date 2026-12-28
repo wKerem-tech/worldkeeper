@@ -45,6 +45,9 @@ tasks.withType(JavaCompile).configureEach {
 
 java {
 	withSourcesJar()
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
 }
 
 jar {
