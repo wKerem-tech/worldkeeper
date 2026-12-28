@@ -28,7 +28,14 @@ jobs:
           # Leave processor time for the world generator next to the software renderer
           LP_NUM_THREADS: 2
           JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=8
-        run: xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest
+        # The runner sometimes stalls before the world is open. Only that is tried again, never a failed check.
+        run: |
+          for try in 1 2 3; do
+            if xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest; then exit 0; fi
+            grep -q "Timeout loading world" build/run/clientGameTest/logs/latest.log || exit 1
+            echo "::notice::World did not open in time (try $try)"
+          done
+          exit 1
       - uses: actions/upload-artifact@v7
         if: always()
         with:
